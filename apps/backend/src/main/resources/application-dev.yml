@@ -1,0 +1,37 @@
+# =============================================
+# application-dev.yml — Overrides para Dev Local
+# =============================================
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/educando
+    username: educando
+    password: educando_dev
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Dev: aceitar tokens do Keycloak local
+          issuer-uri: http://localhost:8180/auth/realms/educando
+
+  mail:
+    host: localhost
+    port: 1025
+
+logging:
+  level:
+    pt.educando: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+educando:
+  keycloak:
+    url: http://localhost:8180
+  rate-limit:
+    enabled: false     # desativar em dev para facilitar testes

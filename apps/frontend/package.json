@@ -1,0 +1,50 @@
+{
+  "name": "educando-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.ts,.tsx --fix --ignore-path .gitignore",
+    "lint:check": "eslint . --ext .vue,.ts,.tsx --ignore-path .gitignore",
+    "typecheck": "vue-tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:unit:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "format": "prettier --write \"src/**/*.{ts,tsx,vue,json,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,vue,json,css}\""
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0",
+    "pinia": "^2.2.0",
+    "vuetify": "^3.7.0",
+    "@mdi/font": "^7.4.47",
+    "axios": "^1.7.0",
+    "keycloak-js": "^24.0.5",
+    "vue-i18n": "^9.14.0",
+    "@vueuse/core": "^11.2.0",
+    "date-fns": "^3.6.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "@vue/test-utils": "^2.4.6",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "vue-tsc": "^2.1.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "jsdom": "^25.0.0",
+    "eslint": "^9.11.0",
+    "@antfu/eslint-config": "^3.7.3",
+    "prettier": "^3.3.0",
+    "vite-plugin-vuetify": "^2.0.4",
+    "unplugin-auto-import": "^0.18.3",
+    "unplugin-vue-components": "^0.27.4",
+    "@playwright/test": "^1.47.0"
+  }
+}

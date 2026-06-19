@@ -1,0 +1,196 @@
+{
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Criar",
+    "search": "Pesquisar",
+    "filter": "Filtrar",
+    "loading": "A carregar...",
+    "noData": "Sem dados para mostrar",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "close": "Fechar",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "actions": "Ações",
+    "status": "Estado",
+    "name": "Nome",
+    "email": "Email",
+    "phone": "Telefone",
+    "address": "Morada",
+    "date": "Data",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "all": "Todos",
+    "none": "Nenhum",
+    "optional": "opcional",
+    "required": "obrigatório",
+    "totalItems": "{count} resultados",
+    "perPage": "Por página",
+    "page": "Página {page} de {total}"
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "students": "Alunos",
+    "parents": "Encarregados",
+    "teachers": "Professores",
+    "classGroups": "Turmas",
+    "calendar": "Calendário",
+    "communication": "Comunicação",
+    "events": "Eventos",
+    "payments": "Pagamentos",
+    "documents": "Documentos",
+    "settings": "Definições",
+    "modules": "Módulos",
+    "billing": "Subscrição",
+    "profile": "Perfil",
+    "logout": "Sair"
+  },
+  "auth": {
+    "login": "Entrar",
+    "logout": "Sair",
+    "loginTitle": "Bem-vindo ao Educando",
+    "loginSubtitle": "Plataforma de gestão educativa",
+    "loginButton": "Entrar com a minha conta",
+    "logoutConfirm": "Tens a certeza que queres sair?"
+  },
+  "organization": {
+    "title": "Organização",
+    "create": "Criar organização",
+    "edit": "Editar organização",
+    "name": "Nome da organização",
+    "slug": "Identificador",
+    "type": "Tipo de entidade",
+    "email": "Email de contacto",
+    "phone": "Telefone",
+    "country": "País",
+    "timezone": "Fuso horário",
+    "branding": "Identidade visual",
+    "settings": "Configurações",
+    "status": {
+      "trial": "Período de teste",
+      "active": "Activa",
+      "suspended": "Suspensa",
+      "cancelled": "Cancelada"
+    },
+    "types": {
+      "SCHOOL": "Escola",
+      "KINDERGARTEN": "Creche / Jardim de Infância",
+      "COLLEGE": "Colégio",
+      "STUDY_CENTER": "Centro de Estudo / ATL",
+      "ACADEMY": "Academia",
+      "MUSIC_SCHOOL": "Escola de Música",
+      "DANCE_SCHOOL": "Escola de Dança",
+      "SWIM_SCHOOL": "Escola de Natação",
+      "SPORTS_CLUB": "Clube Desportivo",
+      "TRAINING_CENTER": "Centro de Formação",
+      "OTHER": "Outro"
+    }
+  },
+  "student": {
+    "title": "Aluno | Alunos",
+    "create": "Novo aluno",
+    "edit": "Editar aluno",
+    "number": "Número",
+    "firstName": "Primeiro nome",
+    "lastName": "Apelido",
+    "dateOfBirth": "Data de nascimento",
+    "gender": "Género",
+    "nif": "NIF",
+    "healthNotes": "Observações de saúde",
+    "enrollmentDate": "Data de matrícula",
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "graduated": "Concluído",
+      "transferred": "Transferido"
+    },
+    "genders": {
+      "male": "Masculino",
+      "female": "Feminino",
+      "other": "Outro"
+    },
+    "parents": "Encarregados de educação",
+    "classGroups": "Turmas",
+    "noParents": "Sem encarregados associados",
+    "addParent": "Associar encarregado"
+  },
+  "parent": {
+    "title": "Encarregado | Encarregados",
+    "create": "Novo encarregado",
+    "relationship": "Parentesco",
+    "gdprConsent": "Consentimento RGPD",
+    "gdprConsentDate": "Data do consentimento",
+    "authorizedPickup": "Autorizado a levantar",
+    "relationships": {
+      "mother": "Mãe",
+      "father": "Pai",
+      "guardian": "Tutor/a",
+      "other": "Outro"
+    }
+  },
+  "teacher": {
+    "title": "Professor | Professores",
+    "create": "Novo professor",
+    "subject": "Disciplina/Área",
+    "qualifications": "Habilitações"
+  },
+  "classGroup": {
+    "title": "Turma | Turmas",
+    "create": "Nova turma",
+    "academicYear": "Ano lectivo",
+    "capacity": "Capacidade",
+    "room": "Sala",
+    "students": "Alunos",
+    "teachers": "Professores"
+  },
+  "payment": {
+    "title": "Pagamento | Pagamentos",
+    "create": "Novo pagamento",
+    "description": "Descrição",
+    "amount": "Valor",
+    "dueDate": "Data limite",
+    "paidAt": "Pago em",
+    "status": {
+      "pending": "Pendente",
+      "paid": "Pago",
+      "overdue": "Em atraso",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado"
+    }
+  },
+  "billing": {
+    "title": "Subscrição",
+    "currentPlan": "Plano actual",
+    "upgrade": "Melhorar plano",
+    "modules": "Módulos activos",
+    "activateModule": "Activar módulo",
+    "deactivateModule": "Desactivar módulo",
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "enterprise": "Enterprise"
+    },
+    "cycle": {
+      "monthly": "Mensal",
+      "yearly": "Anual"
+    },
+    "status": {
+      "trialing": "Período de teste",
+      "active": "Activa",
+      "past_due": "Em atraso",
+      "cancelled": "Cancelada"
+    }
+  },
+  "errors": {
+    "generic": "Ocorreu um erro. Tenta novamente.",
+    "notFound": "Recurso não encontrado.",
+    "unauthorized": "Sem permissão.",
+    "networkError": "Erro de ligação à rede.",
+    "validation": "Dados inválidos. Verifica os campos."
+  }
+}

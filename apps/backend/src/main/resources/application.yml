@@ -1,0 +1,117 @@
+# =============================================
+# application.yml — Configuração base partilhada
+# =============================================
+spring:
+  application:
+    name: educando-backend
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway gere o schema; Hibernate apenas valida
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: public
+
+  # Flyway Migrations
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+  # Segurança — OAuth2 Resource Server (Keycloak JWT)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_URL}/auth/realms/${KEYCLOAK_REALM}
+          jwk-set-uri: ${KEYCLOAK_URL}/auth/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+
+  # Data Redis
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+
+  # Mail
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${MAIL_SMTP_TLS:false}
+
+# Server
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# OpenAPI / Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# =============================================
+# Configurações customizadas Educando
+# =============================================
+educando:
+  keycloak:
+    url: ${KEYCLOAK_URL:http://localhost:8180}
+    realm: ${KEYCLOAK_REALM:educando}
+    client-id: ${KEYCLOAK_CLIENT_ID:educando-backend}
+    client-secret: ${KEYCLOAK_CLIENT_SECRET:}
+
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    publishable-key: ${STRIPE_PUBLISHABLE_KEY:}
+
+  storage:
+    r2:
+      endpoint: ${R2_ENDPOINT:}
+      access-key: ${R2_ACCESS_KEY:}
+      secret-key: ${R2_SECRET_KEY:}
+      bucket: ${R2_BUCKET:educando-docs}
+      public-url: ${R2_PUBLIC_URL:}
+
+  email:
+    from: ${EMAIL_FROM:noreply@educando.pt}
+    from-name: ${EMAIL_FROM_NAME:Educando}
+
+  # Rate limiting por IP
+  rate-limit:
+    enabled: true
+    requests-per-minute: 60
+
+  # Multi-tenancy
+  tenant:
+    header: X-Tenant-Slug
+    schema-prefix: tenant_

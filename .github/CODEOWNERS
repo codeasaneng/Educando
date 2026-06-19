@@ -1,0 +1,15 @@
+# CODEOWNERS — Proprietários de código por área
+# Mais info: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Root
+* @codeasaneng
+
+# Backend
+/apps/backend/ @codeasaneng
+
+# Frontend
+/apps/frontend/ @codeasaneng
+
+# Infra / CI
+/infra/ @codeasaneng
+/.github/ @codeasaneng

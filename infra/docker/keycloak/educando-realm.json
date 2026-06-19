@@ -1,0 +1,114 @@
+{
+  "id": "educando",
+  "realm": "educando",
+  "displayName": "Educando",
+  "displayNameHtml": "<strong>Educando</strong>",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 5,
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 300,
+  "accessTokenLifespanForImplicitFlow": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "SUPER_ADMIN",
+        "description": "Administrador da plataforma Educando"
+      },
+      {
+        "name": "ORG_ADMIN",
+        "description": "Administrador de uma organização"
+      },
+      {
+        "name": "STAFF",
+        "description": "Funcionário/Secretaria da organização"
+      },
+      {
+        "name": "TEACHER",
+        "description": "Professor/Formador"
+      },
+      {
+        "name": "PARENT",
+        "description": "Pai/Encarregado de Educação"
+      },
+      {
+        "name": "STUDENT",
+        "description": "Aluno (acesso ao portal)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "educando-backend",
+      "name": "Educando Backend API",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "CHANGE_ME_IN_PROD",
+      "bearerOnly": true,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "educando-frontend",
+      "name": "Educando Frontend SPA",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "https://app.educando.pt/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173",
+        "https://app.educando.pt"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "super-admin",
+      "email": "admin@educando.pt",
+      "firstName": "Super",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Admin123!",
+          "temporary": true
+        }
+      ],
+      "realmRoles": ["SUPER_ADMIN"]
+    }
+  ],
+  "smtpServer": {
+    "host": "maildev",
+    "port": "1025",
+    "from": "keycloak@educando.pt",
+    "fromDisplayName": "Educando Auth",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  }
+}

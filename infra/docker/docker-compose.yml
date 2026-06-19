@@ -1,0 +1,103 @@
+version: "3.9"
+
+# =============================================
+# Educando — Docker Compose (Ambiente Local Dev)
+# =============================================
+# Serviços: PostgreSQL, Redis, Keycloak, Maildev
+# Backend e Frontend correm fora do Docker em dev
+
+services:
+  # ----------------------------
+  # PostgreSQL 16
+  # ----------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: educando-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: educando
+      POSTGRES_USER: educando
+      POSTGRES_PASSWORD: educando_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U educando"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - educando-net
+
+  # ----------------------------
+  # Redis 7
+  # ----------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: educando-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass educando_dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "educando_dev", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - educando-net
+
+  # ----------------------------
+  # Keycloak 24 (Auth)
+  # ----------------------------
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: educando-keycloak
+    restart: unless-stopped
+    command:
+      - start-dev
+      - --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/educando
+      KC_DB_USERNAME: educando
+      KC_DB_PASSWORD: educando_dev
+      KC_DB_SCHEMA: keycloak
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_RELATIVE_PATH: /auth
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    ports:
+      - "8180:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - educando-net
+
+  # ----------------------------
+  # Maildev (Email local)
+  # ----------------------------
+  maildev:
+    image: maildev/maildev:latest
+    container_name: educando-maildev
+    restart: unless-stopped
+    ports:
+      - "1080:1080"   # UI web
+      - "1025:1025"   # SMTP
+    networks:
+      - educando-net
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  educando-net:
+    driver: bridge
